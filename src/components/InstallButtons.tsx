@@ -1,7 +1,8 @@
 import { POLYFORM_NC_URL, type Entry } from '../content/catalogue'
 import { useApp } from '../lib/state'
 
-/** The install row on a detail page: the web app, plus Play where it exists. */
+/** The install row on a detail page: the web app, plus Google Play where it
+ *  exists. */
 export function InstallButtons({ entry }: { entry: Entry }) {
   const { t } = useApp()
 
@@ -19,8 +20,8 @@ export function InstallButtons({ entry }: { entry: Entry }) {
         </a>
       )}
 
-      {entry.playAlpha && (
-        <a className="install" href={entry.playAlpha} target="_blank" rel="noreferrer noopener">
+      {entry.play && (
+        <a className="install" href={entry.play} target="_blank" rel="noreferrer noopener">
           <span className="install__icon" aria-hidden="true">
             ◉
           </span>

@@ -108,7 +108,7 @@ export const en: Strings = {
   info: 'Information',
   more: 'Other projects',
   screenshots: 'Screenshots',
-  instAndroid: ['Google Play', 'Alpha test for Android'],
+  instAndroid: ['Google Play', 'For Android'],
   instWeb: ['Install in browser', 'PWA · Web'],
 
   contactTitle: 'Get in touch',

@@ -109,7 +109,7 @@ export const de: Strings = {
   info: 'Informationen',
   more: 'Weitere Projekte',
   screenshots: 'Bildschirmfotos',
-  instAndroid: ['Google Play', 'Alpha-Test für Android'],
+  instAndroid: ['Google Play', 'Für Android'],
   instWeb: ['Im Browser installieren', 'PWA · Web'],
 
   contactTitle: 'Kontakt aufnehmen',

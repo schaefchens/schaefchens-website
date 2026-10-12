@@ -104,7 +104,7 @@ Nothing here is invented marketing text.
 
 | entry | source |
 | --- | --- |
-| Bible Assistant | its actual Play Store listing, `resources/store/listing-{de-DE,en-US}.md` |
+| Bible Assistant | its actual Play Store listing, `resources/store/listing-{de-DE,en-US}.md` — but four translations, not the listing's eight (see CLAUDE.md) |
 | Bible Quiz | its own UI strings (`client/src/locales/*.json`) |
 | Walk in the Spirit | its README |
 | Arche Radio | its station page and UI strings (`app/src/content/legal.ts`, `app/src/i18n/*.json`) |
@@ -120,7 +120,8 @@ mechanic the player should meet in play, not read about in a shop listing.
 ## Screenshots
 
 Bible Assistant uses its real Play Store screenshots, per language — better
-than anything a headless browser produces.
+than anything a headless browser produces. English shows three of the four:
+the fourth, "8 translations", lists translations the app has since withdrawn.
 
 The rest are captured from the live apps:
 

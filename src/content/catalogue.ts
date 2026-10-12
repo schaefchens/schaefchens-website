@@ -44,9 +44,8 @@ export interface Entry {
   github?: string
   /** Installable web app. */
   web?: string
-  /** Play Store *closed test* opt-in. The public /store/apps/details URL 404s
-   *  for anyone not on the tester list, so this is the only link that works. */
-  playAlpha?: string
+  /** Public Google Play listing. */
+  play?: string
   /** Announced but not yet reachable — renders as a dimmed card with no link. */
   soon?: boolean
   /** Screenshot orientation. Walk in the Spirit is landscape-locked, so a
@@ -88,7 +87,7 @@ export const ENTRIES: Entry[] = [
     licence: 'polyform-nc',
     github: 'https://github.com/schaefchens/bible-assistant',
     web: 'https://bibleassistant.apps.schaefchens.de/?install=1',
-    playAlpha: 'https://play.google.com/apps/testing/de.schaefchens.apps.bibleassistant',
+    play: 'https://play.google.com/store/apps/details?id=de.schaefchens.apps.bibleassistant',
     de: {
       name: 'Bible Assistant',
       badge: 'App',
@@ -103,7 +102,7 @@ export const ENTRIES: Entry[] = [
         'Freihändig-Modus mit fünf riesigen Flächen — für Autofahrt, Küche und Nachttisch',
         'Fragen in eigenen Worten statt Stellen auswendig kennen',
         'Karten und Tafeln, um Verse zu behalten und nach Thema zu ordnen',
-        'Acht Übersetzungen, der Bibeltext liegt offline auf dem Gerät',
+        'Vier Übersetzungen, der Bibeltext liegt offline auf dem Gerät',
         'Kein Konto: zwölf Wörter beim ersten Start, sonst nichts',
       ],
       verse: 'Dein Wort ist meines Fußes Leuchte und ein Licht auf meinem Wege.',
@@ -113,7 +112,7 @@ export const ENTRIES: Entry[] = [
         ['Plattformen', 'Android · Web'],
         ['Preis', 'Kostenlos'],
         ['Sprachen', 'Deutsch, Englisch'],
-        ['Übersetzungen', '8'],
+        ['Übersetzungen', '4'],
         ['Offline', 'Bibeltext und Lesen'],
         ['Konto', 'Nicht nötig'],
       ],
@@ -133,7 +132,7 @@ export const ENTRIES: Entry[] = [
         'Hands-free mode with five enormous zones — for the car, the kitchen, the bedside table',
         'Ask in your own words instead of knowing the reference',
         'Cards and boards, to keep verses and group them by theme',
-        'Eight translations, with the Bible text held offline on the device',
+        'Four translations, with the Bible text held offline on the device',
         'No account: twelve words on first run, and nothing else',
       ],
       verse: 'Your word is a lamp to my feet and a light to my path.',
@@ -143,11 +142,14 @@ export const ENTRIES: Entry[] = [
         ['Platforms', 'Android · Web'],
         ['Price', 'Free'],
         ['Languages', 'German, English'],
-        ['Translations', '8'],
+        ['Translations', '4'],
         ['Offline', 'Bible text and reading'],
         ['Account', 'Not required'],
       ],
-      shots: shots('bible-assistant', 'en', 4),
+      // Three, not the store's four: its fourth, "8 translations", lists ESV,
+      // NKJV, Hoffnung für Alle and Schlachter 1951, which the app no longer
+      // offers. The German set has no such shot.
+      shots: shots('bible-assistant', 'en', 3),
     },
   },
 

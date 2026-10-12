@@ -136,6 +136,13 @@ Play Store listing, Bible Quiz's from its own UI strings, Walk in the Spirit's
 from its README, Arche Radio's from its station page and UI strings. The
 mockup's placeholder text described different apps and was discarded.
 
+Bible Assistant is in production on Google Play, so its button goes to the
+public listing. Its copy names **four** translations where the listing still
+says eight: the app has withdrawn ESV, NKJV and Hoffnung für Alle (no licence)
+and Schlachter 1951 (status unsettled). The app is the truth; the listing is
+behind. For the same reason the English screenshots stop at three — the
+store's fourth, "8 translations", shows all eight.
+
 Walk in the Spirit's hidden Spirit stat is deliberately absent from its
 description: it is a mechanic to be discovered in play.
 
