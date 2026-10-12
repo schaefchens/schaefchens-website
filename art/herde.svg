@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- herde: a little flock under the star. herde had no mark of its own, so
+       this one was drawn for schaefchens.de. Rendered to
+       public/media/icons/herde.webp by scripts/icon.mjs. -->
+  <defs>
+    <radialGradient id="bg" gradientUnits="userSpaceOnUse" cx="256" cy="190" r="380">
+      <stop offset="0" stop-color="#24345f"/>
+      <stop offset="0.55" stop-color="#141d3b"/>
+      <stop offset="1" stop-color="#0b1129"/>
+    </radialGradient>
+    <linearGradient id="woolFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8e7b8"/>
+      <stop offset="1" stop-color="#e8c77e"/>
+    </linearGradient>
+    <linearGradient id="woolBack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cdb06a"/>
+      <stop offset="1" stop-color="#a98b4b"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <!-- the star over the field -->
+  <path d="M392 92 Q395 117 418 120 Q395 123 392 148 Q389 123 366 120 Q389 117 392 92Z" fill="#f4dfa6"/>
+  <!-- the two behind, dimmer, so they fall back -->
+  <g>
+    <rect x="276" y="248.4" width="14.6" height="50.4" rx="7.3" fill="#5f4520"/>
+    <rect x="337.6" y="248.4" width="14.6" height="50.4" rx="7.3" fill="#5f4520"/>
+    <rect x="264.8" y="248.4" width="14.6" height="50.4" rx="7.3" fill="#7a5828"/>
+    <rect x="326.4" y="248.4" width="14.6" height="50.4" rx="7.3" fill="#7a5828"/>
+    
+    <path d="M383.6 231.2 A12.6 12.6 0 0 1 372.4 250.8 A15.4 15.4 0 0 1 348.8 264.7 A17.4 17.4 0 0 1 318.1 269.7 A17.4 17.4 0 0 1 287.3 264.7 A15.4 15.4 0 0 1 263.6 250.8 A12.6 12.6 0 0 1 252.4 231.3 A11.8 11.8 0 0 1 256.2 210.5 A13.9 13.9 0 0 1 274.1 193.3 A16.6 16.6 0 0 1 302.1 183.6 A17.7 17.7 0 0 1 333.8 183.6 A16.6 16.6 0 0 1 361.8 193.3 A13.9 13.9 0 0 1 379.8 210.5 A11.8 11.8 0 0 1 383.6 231.2Z" fill="url(#woolBack)"/>
+    
+    <ellipse cx="397.5" cy="214.8" rx="16.8" ry="26.3" transform="rotate(-36 397.5 214.8)" fill="#8a6630"/><ellipse cx="376.2" cy="201.4" rx="16.2" ry="5.9" transform="rotate(16 376.2 201.4)" fill="#7a5828"/><circle cx="402" cy="204.7" r="3.6" fill="#151129"/>
+    <path d="M400.4 194.7 A4.8 4.8 0 0 1 393.8 199.7 A5.6 5.6 0 0 1 384.1 199.2 A4.5 4.5 0 0 1 378.6 193.6 A4.1 4.1 0 0 1 381.5 187.1 A5.4 5.4 0 0 1 390.5 184.6 A5.2 5.2 0 0 1 398.9 188 A4 4 0 0 1 400.4 194.7Z" fill="url(#woolBack)"/>
+  </g>
+  <g>
+    <rect x="86.5" y="216" width="13" height="45" rx="6.5" fill="#5f4520"/>
+    <rect x="141.5" y="216" width="13" height="45" rx="6.5" fill="#5f4520"/>
+    <rect x="76.5" y="216" width="13" height="45" rx="6.5" fill="#7a5828"/>
+    <rect x="131.5" y="216" width="13" height="45" rx="6.5" fill="#7a5828"/>
+    
+    <path d="M182.6 200.7 A11.3 11.3 0 0 1 172.6 218.1 A13.7 13.7 0 0 1 151.5 230.5 A15.6 15.6 0 0 1 124 235 A15.6 15.6 0 0 1 96.6 230.5 A13.7 13.7 0 0 1 75.5 218.2 A11.3 11.3 0 0 1 65.4 200.7 A10.5 10.5 0 0 1 68.8 182.2 A12.4 12.4 0 0 1 84.8 166.8 A14.8 14.8 0 0 1 109.8 158.1 A15.8 15.8 0 0 1 138.1 158.1 A14.8 14.8 0 0 1 163.1 166.8 A12.4 12.4 0 0 1 179.1 182.1 A10.6 10.6 0 0 1 182.6 200.7Z" fill="url(#woolBack)"/>
+    
+    <ellipse cx="195" cy="186" rx="15" ry="23.5" transform="rotate(-36 195 186)" fill="#8a6630"/><ellipse cx="176" cy="174" rx="14.5" ry="5.3" transform="rotate(16 176 174)" fill="#7a5828"/><circle cx="199" cy="177" r="3.3" fill="#151129"/>
+    <path d="M197.6 168.1 A4.3 4.3 0 0 1 191.6 172.5 A5 5 0 0 1 183 172.1 A4 4 0 0 1 178.1 167 A3.6 3.6 0 0 1 180.7 161.2 A4.8 4.8 0 0 1 188.8 159 A4.7 4.7 0 0 1 196.3 162.1 A3.5 3.5 0 0 1 197.6 168.1Z" fill="url(#woolBack)"/>
+  </g>
+  <!-- the one in front; the background-coloured halo parts it from the others -->
+  <g>
+    <rect x="139" y="356" width="26" height="90" rx="13" fill="#7d5a28"/>
+    <rect x="249" y="356" width="26" height="90" rx="13" fill="#7d5a28"/>
+    <rect x="119" y="356" width="26" height="90" rx="13" fill="#a3773a"/>
+    <rect x="229" y="356" width="26" height="90" rx="13" fill="#a3773a"/>
+    <path d="M331.2 325.3 A22.5 22.5 0 0 1 311.2 360.3 A27.4 27.4 0 0 1 268.9 385 A31.1 31.1 0 0 1 214.1 394 A31.1 31.1 0 0 1 159.2 385.1 A27.4 27.4 0 0 1 116.9 360.4 A22.5 22.5 0 0 1 96.9 325.5 A21.1 21.1 0 0 1 103.6 288.4 A24.9 24.9 0 0 1 135.7 257.7 A29.6 29.6 0 0 1 185.7 240.3 A31.6 31.6 0 0 1 242.1 240.3 A29.6 29.6 0 0 1 292.2 257.6 A24.9 24.9 0 0 1 324.3 288.3 A21.1 21.1 0 0 1 331.2 325.3Z" fill="none" stroke="url(#bg)" stroke-width="22" stroke-linejoin="round"/>
+    <path d="M331.2 325.3 A22.5 22.5 0 0 1 311.2 360.3 A27.4 27.4 0 0 1 268.9 385 A31.1 31.1 0 0 1 214.1 394 A31.1 31.1 0 0 1 159.2 385.1 A27.4 27.4 0 0 1 116.9 360.4 A22.5 22.5 0 0 1 96.9 325.5 A21.1 21.1 0 0 1 103.6 288.4 A24.9 24.9 0 0 1 135.7 257.7 A29.6 29.6 0 0 1 185.7 240.3 A31.6 31.6 0 0 1 242.1 240.3 A29.6 29.6 0 0 1 292.2 257.6 A24.9 24.9 0 0 1 324.3 288.3 A21.1 21.1 0 0 1 331.2 325.3Z" fill="url(#woolFront)"/>
+    <ellipse cx="356" cy="296" rx="30" ry="47" transform="rotate(-36 356 296)" fill="none" stroke="url(#bg)" stroke-width="22"/>
+    <ellipse cx="356" cy="296" rx="30" ry="47" transform="rotate(-36 356 296)" fill="#c0904a"/><ellipse cx="318" cy="272" rx="29" ry="10.5" transform="rotate(16 318 272)" fill="#a3773a"/><circle cx="364" cy="278" r="6.5" fill="#151129"/>
+    <path d="M361.1 260.1 A8.5 8.5 0 0 1 349.3 269 A10 10 0 0 1 332 268.1 A8.1 8.1 0 0 1 322.2 258.1 A7.3 7.3 0 0 1 327.3 246.5 A9.6 9.6 0 0 1 343.5 242 A9.3 9.3 0 0 1 358.5 248.1 A7.1 7.1 0 0 1 361.1 260.1Z" fill="url(#woolFront)"/>
+  </g>
+</svg>

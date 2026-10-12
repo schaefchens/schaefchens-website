@@ -1,6 +1,6 @@
 # schaefchens.de
 
-The store for the Schäfchens apps and games, at <https://schaefchens.de>.
+The store for the Schäfchens apps, games and projects, at <https://schaefchens.de>.
 Password-gated: nothing of the catalogue is served to a visitor who has not
 answered the question at the door.
 
@@ -109,6 +109,7 @@ Nothing here is invented marketing text.
 | Walk in the Spirit | its README |
 | Arche Radio | its station page and UI strings (`app/src/content/legal.ts`, `app/src/i18n/*.json`) |
 | Expanse Horizons | read from the source; **the least certain — worth a review** |
+| herde | its README |
 
 The design mockup shipped placeholder copy describing rather different apps
 (Walk in the Spirit as "a quiet journey game, no score chasing", when it is a
@@ -122,6 +123,7 @@ mechanic the player should meet in play, not read about in a shop listing.
 Bible Assistant uses its real Play Store screenshots, per language — better
 than anything a headless browser produces. English shows three of the four:
 the fourth, "8 translations", lists translations the app has since withdrawn.
+herde, a project, has none.
 
 The rest are captured from the live apps:
 
@@ -138,6 +140,15 @@ delay. After capturing, update the count in `src/content/catalogue.ts` —
 Each language runs in a browser context of its own, so both are a first visit.
 Arche Radio is shot in its dark theme and never joined: "Tap to join live" is
 the listener's consent to YouTube.
+
+## Icons
+
+Each app's icon comes from its own repo. herde had none, so its icon is drawn
+here — edit `art/herde.svg`, then:
+
+```
+node scripts/icon.mjs art/herde.svg   # → public/media/icons/herde.webp, 512 px
+```
 
 ## Legal
 

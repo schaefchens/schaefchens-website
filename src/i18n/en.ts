@@ -20,6 +20,8 @@ export const en: Strings = {
   appsNote: 'Tools for scripture, prayer and daily life',
   gamesTitle: 'Games',
   gamesNote: 'For joy and spiritual nourishment',
+  projectsTitle: 'Projects',
+  projectsNote: 'Building blocks for work of your own',
   soonLine: 'Not yet available',
   soonName: 'In progress',
   soonTagline: 'Something new is in preparation.',
@@ -64,9 +66,21 @@ export const en: Strings = {
     'Bug reports and contributions welcome',
     'Individual applications may differ — see their own page',
   ],
+  licProjectsTitle: 'Projects: Apache License 2.0',
+  licProjectsBody:
+    'Projects such as herde are released under the Apache License 2.0. They may be used, ' +
+    'changed and shared, commercially too: as a service for others or in a product of your ' +
+    'own. The copyright notice stays, changes are marked, and a product of your own goes ' +
+    'under a name of your own.',
+  licProjectsWhy:
+    'Why the more generous license here? A project is a building block that others build ' +
+    'something of their own on. Whoever does that honestly should be free to earn something ' +
+    'with their product.',
+  licProjectsCta: 'Read the Apache License 2.0',
   sourceCta: 'Source on GitHub',
   licenceNav: 'License',
-  licenceLine: 'PolyForm Noncommercial 1.0.0',
+  licencePolyform: 'PolyForm Noncommercial 1.0.0',
+  licenceApache: 'Apache License 2.0',
   licenceProprietary: 'All rights reserved — source not published',
 
   faithKicker: 'About the faith',
@@ -104,9 +118,10 @@ export const en: Strings = {
 
   back: '← Back to overview',
   about: 'About this application',
+  aboutProject: 'About this project',
   features: 'Features',
   info: 'Information',
-  more: 'Other projects',
+  more: 'More from Schäfchens',
   screenshots: 'Screenshots',
   instAndroid: ['Google Play', 'For Android'],
   instWeb: ['Install in browser', 'PWA · Web'],
@@ -117,6 +132,7 @@ export const en: Strings = {
     'encouragement — all welcome.',
   supKicker: 'Support',
   supTitle: 'A question about this application?',
+  supTitleProject: 'A question about this project?',
   supBody:
     'Bugs, requests or a question about how something works: a short message is enough. ' +
     'Replies come by email, usually within a few days.',
@@ -171,7 +187,8 @@ export const en: Strings = {
         'Texts and design of this site are protected by copyright. Most apps and games ' +
         'published here are released under the PolyForm Noncommercial License 1.0.0; the ' +
         'source is available at github.com/schaefchens. Individual applications are excluded ' +
-        'from this and are marked accordingly on their own page.',
+        'from this and are marked accordingly on their own page. Projects such as herde are ' +
+        'released under the Apache License 2.0.',
     },
   ],
   privacyBlocks: [

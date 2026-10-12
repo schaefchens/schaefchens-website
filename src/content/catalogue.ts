@@ -3,22 +3,30 @@
  * Copy is not invented: Bible Assistant's comes from its actual Play Store
  * listing (resources/store/listing-{de-DE,en-US}.md), the two games' from their
  * READMEs and their own UI strings, Arche Radio's from its station page
- * (app/src/content/legal.ts) and UI strings. The mockup's placeholder text
- * described different apps than the ones that exist — see README.md, "Where
- * the copy comes from".
+ * (app/src/content/legal.ts) and UI strings, herde's from its README. The
+ * mockup's placeholder text described different apps than the ones that
+ * exist — see README.md, "Where the copy comes from".
  *
  * Add an entry here and it appears in the right grid with a detail page; there
  * is nothing else to register. */
 
-export type Kind = 'app' | 'game'
+export type Kind = 'app' | 'game' | 'project'
 export type Lang = 'de' | 'en'
 
-/** PolyForm Noncommercial 1.0.0, or closed source with no public licence. */
-export type Licence = 'polyform-nc' | 'proprietary'
+/** The order the kinds are shown in — the home page's sections and the strip
+ *  of other entries under a detail page. Projects last: apps and games are
+ *  what most visitors come for. */
+export const KINDS: readonly Kind[] = ['app', 'game', 'project']
 
-/** The licence text itself.
- *  No trailing slash: polyformproject.org 404s on the slashed form. */
+/** PolyForm Noncommercial 1.0.0 for apps and games; Apache 2.0 for projects,
+ *  which others build products of their own on; or closed source with no
+ *  public licence. */
+export type Licence = 'polyform-nc' | 'apache-2.0' | 'proprietary'
+
+/** The licence texts themselves. No trailing slash on either: both sites 404
+ *  on the slashed form. */
 export const POLYFORM_NC_URL = 'https://polyformproject.org/licenses/noncommercial/1.0.0'
+export const APACHE_2_URL = 'https://www.apache.org/licenses/LICENSE-2.0'
 
 export interface Localised {
   name: string
@@ -46,6 +54,9 @@ export interface Entry {
   web?: string
   /** Public Google Play listing. */
   play?: string
+  /** The card's foot line, where the store-wide one does not fit: a project
+   *  is not installed from here, so "Android · Web (PWA)" would be untrue. */
+  platforms?: string
   /** Announced but not yet reachable — renders as a dimmed card with no link. */
   soon?: boolean
   /** Screenshot orientation. Walk in the Spirit is landscape-locked, so a
@@ -66,13 +77,17 @@ export interface Entry {
  * is now the brightest element rather than competing with the card.
  *
  * Arche Radio's is the one warm ground: its icon is a navy tile, and on any of
- * the blues it would sink into the card. The ark's timber keeps it a tile. */
+ * the blues it would sink into the card. The ark's timber keeps it a tile.
+ *
+ * herde's icon is a navy tile too, so it stands on olive: a pasture for the
+ * flock, and yellower than Walk in the Spirit's green, which leans blue. */
 const ART = {
   bible: 'linear-gradient(150deg,#232c54 0%,#3a4680 55%,#6a5b92 100%)',
   spirit: 'linear-gradient(150deg,#102a25 0%,#1c4437 55%,#2c5a44 100%)',
   quiz: 'linear-gradient(150deg,#2a1020 0%,#4a1c33 55%,#6b2d44 100%)',
   expanse: 'linear-gradient(150deg,#142631 0%,#213e4b 55%,#325566 100%)',
   arche: 'linear-gradient(150deg,#2a1a0e 0%,#4a2f1a 55%,#6b4527 100%)',
+  herde: 'linear-gradient(150deg,#1a1f12 0%,#2f3a20 55%,#4a5a32 100%)',
 } as const
 
 const shots = (id: string, lang: Lang, n: number): string[] =>
@@ -416,6 +431,83 @@ export const ENTRIES: Entry[] = [
         ['Languages', 'German, English'],
         ['Co-op', '2–3 players'],
         ['Account', 'Not required'],
+      ],
+    },
+  },
+
+  /* A project is not installed from here: no web and no play link, so its
+   * page offers the source instead. */
+  {
+    id: 'herde',
+    kind: 'project',
+    art: ART.herde,
+    icon: '/media/icons/herde.webp',
+    licence: 'apache-2.0',
+    github: 'https://github.com/schaefchens/herde',
+    platforms: 'macOS · Linux · Windows',
+    de: {
+      name: 'herde',
+      badge: 'Projekt',
+      tagline: 'KI-Arbeit — Sprache und Text — auf eigenen Rechnern und auf geliehenen.',
+      body:
+        'herde erledigt KI-Arbeit — Sprache und Text — für jedes Projekt, das sein Protokoll ' +
+        'spricht, auf eigenen Rechnern und auf solchen, die andere dafür leihen: einem Mac oder ' +
+        'einem Linux- oder Windows-PC mit Docker. Der Worker verbindet sich von sich aus mit ' +
+        'seinen Projekten; er braucht weder eine öffentliche Adresse noch einen offenen Port und ' +
+        'arbeitet hinter jeder Firewall. Arche Radio ist das erste Projekt: Dort sprechen Rechner ' +
+        'mit herde für die KI-Moderation.',
+      features: [
+        'Sprache mit Qwen3-TTS: neun Stimmen in zehn Sprachen, und eine Anweisung, wie es klingen soll',
+        'Eigene Stimmen, aus einer kurzen Aufnahme geklont — die eines Menschen nur mit dessen Einverständnis',
+        'Text über Ollama, mit Antworten, die dem JSON-Schema der Aufgabe folgen',
+        'Live-Arbeit zuerst, dann was ein Mensch erwartet, dann der Rest — und nur, was rechtzeitig fertig wird',
+        'Pausieren, wann immer du den Rechner brauchst, oder feste Zeiten geben: abends, am Wochenende',
+        'Ein geliehener Rechner bekommt nur öffentliche Arbeit, und was eine Aufgabe enthält, schreibt herde nie ins Log',
+        'herde serve: ein kleines eigenes Projekt, um den ganzen Weg selbst auszuprobieren',
+      ],
+      verse:
+        'Dienet einander, ein jeglicher mit der Gabe, die er empfangen hat, als die guten ' +
+        'Haushalter der mancherlei Gnade Gottes.',
+      verseRef: '1. Petrus 4,10',
+      meta: [
+        ['Kategorie', 'Infrastruktur · KI'],
+        ['Plattformen', 'macOS · Linux · Windows'],
+        ['GPU für Sprache', 'Apple Silicon · NVIDIA 8 GB+'],
+        ['Preis', 'Kostenlos'],
+        ['Lizenz', 'Apache 2.0'],
+        ['Beitritt', 'Per Einladung eines Projekts'],
+      ],
+    },
+    en: {
+      name: 'herde',
+      badge: 'Project',
+      tagline: 'AI work — speech and text — on your own computers, and on lent ones.',
+      body:
+        'herde does AI work — speech and text — for any project that speaks its protocol, on ' +
+        'your own computers and on those of people who lend theirs: a Mac, or a Linux or Windows ' +
+        'PC with Docker. The worker connects out to its projects, so it needs no public address ' +
+        'and no open port, and works behind any firewall. Arche Radio is the first project: ' +
+        'there, computers running herde speak for its AI hosts.',
+      features: [
+        'Speech with Qwen3-TTS: nine voices in ten languages, and a direction for how it should sound',
+        'Voices of your own, cloned from a short recording — of a real person only with their consent',
+        "Text through Ollama, with answers that follow the task's JSON schema",
+        'Live work first, then what a person waits for, then the rest — and only what it can finish in time',
+        'Pause it whenever you need the computer, or give it hours: evenings, weekends',
+        'A lent computer only gets public work, and herde never writes what a task holds to its log',
+        'herde serve: a little project of your own, to try the whole path yourself',
+      ],
+      verse:
+        'As every man hath received the gift, even so minister the same one to another, as ' +
+        'good stewards of the manifold grace of God.',
+      verseRef: '1 Peter 4:10',
+      meta: [
+        ['Category', 'Infrastructure · AI'],
+        ['Platforms', 'macOS · Linux · Windows'],
+        ['GPU for speech', 'Apple Silicon · NVIDIA 8 GB+'],
+        ['Price', 'Free'],
+        ['License', 'Apache 2.0'],
+        ['Joining', 'By invitation from a project'],
       ],
     },
   },

@@ -1,10 +1,13 @@
 import { Link } from 'react-router-dom'
-import { POLYFORM_NC_URL } from '../content/catalogue'
+import { APACHE_2_URL, POLYFORM_NC_URL } from '../content/catalogue'
 import { useApp } from '../lib/state'
 
 /* Lifted off the home page, which had grown into a scroll of panels. The
  * licence is reference material: people come to it deliberately, from the
- * footer, rather than meeting it on the way to the catalogue. */
+ * footer, rather than meeting it on the way to the catalogue.
+ *
+ * PolyForm heads the page because it covers the apps and games, which is most
+ * of what is here. Projects are the exception, so they follow it. */
 export function Licence() {
   const { t } = useApp()
 
@@ -39,6 +42,17 @@ export function Licence() {
           github.com/schaefchens
         </a>
       </div>
+
+      <section className="lic__projects">
+        <h2>{t.licProjectsTitle}</h2>
+        <p>{t.licProjectsBody}</p>
+        <p>{t.licProjectsWhy}</p>
+        <div className="lic__actions">
+          <a className="pill pill--accent" href={APACHE_2_URL} target="_blank" rel="noreferrer noopener">
+            {t.licProjectsCta}
+          </a>
+        </div>
+      </section>
     </main>
   )
 }

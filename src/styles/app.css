@@ -633,6 +633,18 @@ a.card:hover {
   flex-wrap: wrap;
   align-items: center;
 }
+
+/* The projects' licence, below the PolyForm part. A rule rather than just
+   space: it is a second licence, not one more point about the first. Two
+   classes deep, to outrank `.prose section`, which comes later in this file. */
+.prose .lic__projects {
+  margin-top: 52px;
+  padding-top: 34px;
+  border-top: 1px solid var(--line);
+}
+.prose .lic__projects p + p {
+  margin-top: 14px;
+}
 .pill {
   padding: 11px 18px;
   border: 1px solid var(--border);

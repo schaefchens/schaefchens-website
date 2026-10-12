@@ -1,7 +1,7 @@
 # Architecture
 
-The store for the Schäfchens apps and games. A small React SPA behind a
-server-side gate, deployed by SFTP to Hetzner shared webspace.
+The store for the Schäfchens apps, games and projects. A small React SPA
+behind a server-side gate, deployed by SFTP to Hetzner shared webspace.
 
 This file says *why*. `README.md` says how to run it.
 
@@ -133,8 +133,9 @@ in the right grid with a detail page; there is nothing else to wire up.
 
 Copy is taken from each project's real material — Bible Assistant's from its
 Play Store listing, Bible Quiz's from its own UI strings, Walk in the Spirit's
-from its README, Arche Radio's from its station page and UI strings. The
-mockup's placeholder text described different apps and was discarded.
+and herde's from their READMEs, Arche Radio's from its station page and UI
+strings. The mockup's placeholder text described different apps and was
+discarded.
 
 Bible Assistant is in production on Google Play, so its button goes to the
 public listing. Its copy names **four** translations where the listing still
@@ -155,6 +156,28 @@ Expanse Horizons is the one entry whose copy was inferred from source rather
 than from written material, and the one to re-check. It is also the only
 proprietary entry and the only one requiring an account — which is why the
 site-wide "no user accounts" claim was softened to "with one exception".
+
+### Projects
+
+The third kind, after apps and games. `KINDS` in the catalogue fixes that
+order, for the home page's sections and for the strip under a detail page, so a
+project stays last wherever its entry is added to the array.
+
+A project is not installed from the store: no `web`, no `play`. Its page shows
+no install row, only the source and the licence, and its card's foot line comes
+from `platforms` — the store-wide "Android · Web (PWA)" would be untrue. Nor
+does it get a header link: projects come last on purpose, and a fifth link
+wraps the nav onto a second row on phones and on laptops up to about 1180px.
+The home page is short enough that the section is found by scrolling.
+
+herde, the first, is under **Apache 2.0**, not PolyForm: a project is a
+building block, and whoever honestly builds a product of their own on it should
+be able to earn from it. The licence page says so in a section of its own, and
+the detail page links the licence text the way it links PolyForm's.
+
+herde had no icon, so one was drawn here: `art/herde.svg`, a small flock under
+a star, rendered to the WebP the site serves by `node scripts/icon.mjs
+art/herde.svg`. Every other icon comes from its app's own repo.
 
 ## What is hidden, and how
 

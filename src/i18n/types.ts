@@ -30,6 +30,8 @@ export interface Strings {
   appsNote: string
   gamesTitle: string
   gamesNote: string
+  projectsTitle: string
+  projectsNote: string
   soonLine: string
   soonName: string
   soonTagline: string
@@ -50,10 +52,18 @@ export interface Strings {
   licWhy: string
   licCta: string
   licPoints: string[]
+  /** Projects are under Apache 2.0, not PolyForm: a section of their own. */
+  licProjectsTitle: string
+  licProjectsBody: string
+  /** Why projects get the more generous licence. */
+  licProjectsWhy: string
+  licProjectsCta: string
   sourceCta: string
   /** Short form, for the footer link. `licTitle` is the page's own heading. */
   licenceNav: string
-  licenceLine: string
+  /** The licence names on a detail page's source line. */
+  licencePolyform: string
+  licenceApache: string
   licenceProprietary: string
 
   /* faith */
@@ -69,6 +79,9 @@ export interface Strings {
   /* detail */
   back: string
   about: string
+  /** `about` and `supTitle` speak of an application; a project's page says
+   *  "project", as the home page does. */
+  aboutProject: string
   features: string
   info: string
   more: string
@@ -81,6 +94,7 @@ export interface Strings {
   contactLead: string
   supKicker: string
   supTitle: string
+  supTitleProject: string
   supBody: string
   supName: string
   supMail: string

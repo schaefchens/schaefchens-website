@@ -1,13 +1,20 @@
 import { Link } from 'react-router-dom'
 import { AppCard, SoonCard } from '../components/AppCard'
-import { byKind } from '../content/catalogue'
+import { byKind, KINDS, type Kind } from '../content/catalogue'
 import { SHOW_COMING_SOON, SHOW_FAITH } from '../content/features'
 import { useApp } from '../lib/state'
 
 export function Home() {
   const { t } = useApp()
-  const apps = byKind('app')
-  const games = byKind('game')
+  /* One section per kind, in the order KINDS gives. The ids are anchors; the
+   * header's nav jumps to apps and games. Projects get no nav link: they come
+   * last on purpose, and a fifth link wraps the header on phones and on
+   * laptops up to about 1180px. */
+  const sections: Record<Kind, { id: string; title: string; note: string }> = {
+    app: { id: 'apps', title: t.appsTitle, note: t.appsNote },
+    game: { id: 'games', title: t.gamesTitle, note: t.gamesNote },
+    project: { id: 'projects', title: t.projectsTitle, note: t.projectsNote },
+  }
 
   return (
     <main>
@@ -27,31 +34,20 @@ export function Home() {
       </section>
 
       <div className="wrap" style={{ paddingBottom: 96 }}>
-        <div className="section" id="apps">
-          <div className="section__head">
-            <h2>{t.appsTitle}</h2>
-            <span>{t.appsNote}</span>
+        {KINDS.map((kind) => (
+          <div className="section" id={sections[kind].id} key={kind}>
+            <div className="section__head">
+              <h2>{sections[kind].title}</h2>
+              <span>{sections[kind].note}</span>
+            </div>
+            <div className="grid">
+              {byKind(kind).map((e) => (
+                <AppCard key={e.id} entry={e} />
+              ))}
+              {SHOW_COMING_SOON && <SoonCard kind={kind} />}
+            </div>
           </div>
-          <div className="grid">
-            {apps.map((e) => (
-              <AppCard key={e.id} entry={e} />
-            ))}
-            {SHOW_COMING_SOON && <SoonCard kind="app" />}
-          </div>
-        </div>
-
-        <div className="section" id="games">
-          <div className="section__head">
-            <h2>{t.gamesTitle}</h2>
-            <span>{t.gamesNote}</span>
-          </div>
-          <div className="grid">
-            {games.map((e) => (
-              <AppCard key={e.id} entry={e} />
-            ))}
-            {SHOW_COMING_SOON && <SoonCard kind="game" />}
-          </div>
-        </div>
+        ))}
 
         <div className="panel panel--split" id="about">
           <div className="about__portrait">

@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom'
-import type { Entry } from '../content/catalogue'
+import type { Entry, Kind } from '../content/catalogue'
 import { useApp } from '../lib/state'
 
-/** One tile in the Apps or Games grid. */
+/** One tile in a grid on the home page. */
 export function AppCard({ entry }: { entry: Entry }) {
   const { lang, t } = useApp()
   const c = entry[lang]
@@ -16,7 +16,7 @@ export function AppCard({ entry }: { entry: Entry }) {
       <div className="card__body">
         <span className="card__name">{c.name}</span>
         <span className="card__tagline">{c.tagline}</span>
-        <span className="card__foot">{entry.soon ? t.soonLine : t.chipPlatforms}</span>
+        <span className="card__foot">{entry.soon ? t.soonLine : (entry.platforms ?? t.chipPlatforms)}</span>
       </div>
     </>
   )
@@ -30,20 +30,18 @@ export function AppCard({ entry }: { entry: Entry }) {
   )
 }
 
+const SOON_ART: Record<Kind, string> = {
+  app: 'linear-gradient(150deg,#26304f 0%,#3b4670 100%)',
+  game: 'linear-gradient(150deg,#3a3350 0%,#55486e 100%)',
+  project: 'linear-gradient(150deg,#2b3022 0%,#434c33 100%)',
+}
+
 /** The dimmed "something else is coming" tile that pads out a thin grid. */
-export function SoonCard({ kind }: { kind: 'app' | 'game' }) {
+export function SoonCard({ kind }: { kind: Kind }) {
   const { t } = useApp()
   return (
     <div className="card card--soon">
-      <div
-        className="card__art"
-        style={{
-          background:
-            kind === 'app'
-              ? 'linear-gradient(150deg,#26304f 0%,#3b4670 100%)'
-              : 'linear-gradient(150deg,#3a3350 0%,#55486e 100%)',
-        }}
-      >
+      <div className="card__art" style={{ background: SOON_ART[kind] }}>
         <span className="card__glyph" aria-hidden="true">
           ✦
         </span>

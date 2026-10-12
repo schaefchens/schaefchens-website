@@ -1,10 +1,11 @@
-import { POLYFORM_NC_URL, type Entry } from '../content/catalogue'
+import { APACHE_2_URL, POLYFORM_NC_URL, type Entry, type Licence } from '../content/catalogue'
 import { useApp } from '../lib/state'
 
 /** The install row on a detail page: the web app, plus Google Play where it
- *  exists. */
+ *  exists. A project is installed from neither, so it gets no row at all. */
 export function InstallButtons({ entry }: { entry: Entry }) {
   const { t } = useApp()
+  if (!entry.web && !entry.play) return null
 
   return (
     <div className="installs">
@@ -38,6 +39,13 @@ export function InstallButtons({ entry }: { entry: Entry }) {
 /** Source link and licence line beneath the install row. */
 export function SourceLine({ entry }: { entry: Entry }) {
   const { t } = useApp()
+  // Only a published licence leads anywhere — "all rights reserved" has no
+  // document to point at.
+  const published: Partial<Record<Licence, [href: string, label: string]>> = {
+    'polyform-nc': [POLYFORM_NC_URL, t.licencePolyform],
+    'apache-2.0': [APACHE_2_URL, t.licenceApache],
+  }
+  const licence = published[entry.licence]
 
   return (
     <div className="srcline">
@@ -49,11 +57,9 @@ export function SourceLine({ entry }: { entry: Entry }) {
           {t.sourceCta}
         </a>
       )}
-      {/* Only the PolyForm line leads anywhere — "all rights reserved" has no
-          document to point at. */}
-      {entry.licence === 'polyform-nc' ? (
-        <a className="srcline__lic" href={POLYFORM_NC_URL} target="_blank" rel="noreferrer noopener">
-          {t.licenceLine}
+      {licence ? (
+        <a className="srcline__lic" href={licence[0]} target="_blank" rel="noreferrer noopener">
+          {licence[1]}
         </a>
       ) : (
         <span>{t.licenceProprietary}</span>

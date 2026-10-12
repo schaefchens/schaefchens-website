@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { ContactForm } from '../components/ContactForm'
 import { Lightbox } from '../components/Lightbox'
 import { InstallButtons, SourceLine } from '../components/InstallButtons'
-import { byId, ENTRIES } from '../content/catalogue'
+import { byId, byKind, KINDS } from '../content/catalogue'
 import { useApp } from '../lib/state'
 import { NotFound } from './NotFound'
 
@@ -20,7 +20,10 @@ export function Detail() {
   if (!entry) return <NotFound />
 
   const c = entry[lang]
-  const related = ENTRIES.filter((e) => e.id !== entry.id && !e.soon)
+  const project = entry.kind === 'project'
+  // By kind rather than in ENTRIES order, so a project stays last wherever it
+  // was added to the catalogue.
+  const related = KINDS.flatMap(byKind).filter((e) => e.id !== entry.id && !e.soon)
 
   return (
     <main>
@@ -78,7 +81,7 @@ export function Detail() {
 
         <div className="detail__cols">
           <div>
-            <h2>{t.about}</h2>
+            <h2>{project ? t.aboutProject : t.about}</h2>
             <p>{c.body}</p>
 
             <blockquote className="quote">
@@ -110,7 +113,7 @@ export function Detail() {
         <div className="support" id="support">
           <div>
             <p className="kicker">{t.supKicker}</p>
-            <h2>{t.supTitle}</h2>
+            <h2>{project ? t.supTitleProject : t.supTitle}</h2>
             <p>{t.supBody}</p>
           </div>
           <ContactForm about={entry.id} />
