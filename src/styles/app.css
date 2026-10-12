@@ -922,6 +922,16 @@ a.card:hover {
   aspect-ratio: 16 / 9;
 }
 
+/* On a phone the capped columns leave room for only one, and Bible
+   Assistant's eight portrait shots then stack into a column longer than the
+   rest of the page. Two abreast stay readable, and a tap opens each one full
+   size. A landscape shot needs the whole width, so it keeps its single column. */
+@media (max-width: 480px) {
+  .shots:not(.shots--landscape) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .detail__cols {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));

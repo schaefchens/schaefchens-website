@@ -104,7 +104,7 @@ Nothing here is invented marketing text.
 
 | entry | source |
 | --- | --- |
-| Bible Assistant | its actual Play Store listing, `resources/store/listing-{de-DE,en-US}.md` — but four translations, not the listing's eight (see CLAUDE.md) |
+| Bible Assistant | its actual Play Store listing, `resources/store/listing-{de-DE,en-US}.md` |
 | Bible Quiz | its own UI strings (`client/src/locales/*.json`) |
 | Walk in the Spirit | its README |
 | Arche Radio | its station page and UI strings (`app/src/content/legal.ts`, `app/src/i18n/*.json`) |
@@ -121,8 +121,18 @@ mechanic the player should meet in play, not read about in a shop listing.
 ## Screenshots
 
 Bible Assistant uses its real Play Store screenshots, per language — better
-than anything a headless browser produces. English shows three of the four:
-the fourth, "8 translations", lists translations the app has since withdrawn.
+than anything a headless browser produces. They are built in its own repo
+(`resources/store/build-store-assets.mjs`); to take a new set, convert them in
+the listing's order:
+
+```
+R=../bible-assistant-app/resources/store
+for n in 1 2 3 4 5 6 7 8; do
+  cwebp -q 82 -resize 540 0 $R/de-DE/phone-$n-*.png -o public/media/shots/bible-assistant/de/$n.webp
+  cwebp -q 82 -resize 540 0 $R/en-US/phone-$n-*.png -o public/media/shots/bible-assistant/en/$n.webp
+done
+```
+
 herde, a project, has none.
 
 The rest are captured from the live apps:

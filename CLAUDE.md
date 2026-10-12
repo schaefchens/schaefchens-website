@@ -138,11 +138,11 @@ strings. The mockup's placeholder text described different apps and was
 discarded.
 
 Bible Assistant is in production on Google Play, so its button goes to the
-public listing. Its copy names **four** translations where the listing still
-says eight: the app has withdrawn ESV, NKJV and Hoffnung für Alle (no licence)
-and Schlachter 1951 (status unsettled). The app is the truth; the listing is
-behind. For the same reason the English screenshots stop at three — the
-store's fourth, "8 translations", shows all eight.
+public listing. Its copy and screenshots follow the listing as rewritten on
+2026-10-12 from a check of what the app does: four translations (ESV, NKJV,
+Hoffnung für Alle and Schlachter 1951 were withdrawn), the twelve words only
+with sync rather than on first launch, and reading plans and shelves added.
+When the listing changes again, the site follows it, not the other way round.
 
 Walk in the Spirit's hidden Spirit stat is deliberately absent from its
 description: it is a mechanic to be discovered in play.

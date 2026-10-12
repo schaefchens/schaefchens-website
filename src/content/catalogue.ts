@@ -106,19 +106,20 @@ export const ENTRIES: Entry[] = [
     de: {
       name: 'Bible Assistant',
       badge: 'App',
-      tagline: 'Bibel hören, lesen und behalten — per Sprache gesteuert, auch offline.',
+      tagline: 'Bibel hören, lesen, behalten und teilen — per Sprache gesteuert, auch offline.',
       body:
-        'Du sagst, was du hören willst — „Lies Johannes 3,16" oder „Erzähl mir die Geschichte ' +
-        'vom verlorenen Sohn" — und der Abschnitt wird laut gelesen, Wort für Wort mitmarkiert. ' +
+        'Du sagst, was du hören willst — „Lies Johannes 3,16“ oder „Erzähl mir die Geschichte ' +
+        'vom verlorenen Sohn“ — und der Abschnitt wird laut gelesen, Wort für Wort mitmarkiert. ' +
         'Und wenn du lieber selbst liest: Es ist genauso eine ruhige, schön gesetzte Lese-Bibel.',
       features: [
-        'Stelle ansagen oder eintippen — der Abschnitt wird vorgelesen',
-        'Wort-für-Wort-Markierung, damit Auge und Ohr zusammenbleiben',
-        'Freihändig-Modus mit fünf riesigen Flächen — für Autofahrt, Küche und Nachttisch',
+        'Stelle ansagen oder eintippen — vorgelesen und Wort für Wort mitmarkiert',
+        'Freihändig-Modus mit fünf riesigen Flächen — für Autofahrt, Küche und Spaziergang',
         'Fragen in eigenen Worten statt Stellen auswendig kennen',
         'Karten und Tafeln, um Verse zu behalten und nach Thema zu ordnen',
+        'Lesepläne Tag für Tag — selbst angelegt oder auf Zuruf erstellt',
+        'Regale für eigene Texte, geteilt per Code oder Link mit denen, die du einlädst',
         'Vier Übersetzungen, der Bibeltext liegt offline auf dem Gerät',
-        'Kein Konto: zwölf Wörter beim ersten Start, sonst nichts',
+        'Kein Konto: Alles bleibt auf dem Gerät, zwölf Wörter erst für die Synchronisation',
       ],
       verse: 'Dein Wort ist meines Fußes Leuchte und ein Licht auf meinem Wege.',
       verseRef: 'Psalm 119,105',
@@ -128,27 +129,28 @@ export const ENTRIES: Entry[] = [
         ['Preis', 'Kostenlos'],
         ['Sprachen', 'Deutsch, Englisch'],
         ['Übersetzungen', '4'],
-        ['Offline', 'Bibeltext und Lesen'],
+        ['Offline', 'Lesen, Karten, Lesepläne'],
         ['Konto', 'Nicht nötig'],
       ],
-      shots: shots('bible-assistant', 'de', 4),
+      shots: shots('bible-assistant', 'de', 8),
     },
     en: {
       name: 'Bible Assistant',
       badge: 'App',
-      tagline: 'Hear, read and keep the Bible — voice-driven, hands-free, offline.',
+      tagline: 'Hear, read, keep and share the Bible — voice-driven, hands-free, offline.',
       body:
-        'Say what you want to hear — "Read John 3:16" or "Tell me the story of the lost son" — ' +
+        'Say what you want to hear — “Read John 3:16” or “Tell me the story of the lost son” — ' +
         'and the passage is read aloud, every word highlighted as it goes. And when you would ' +
         'rather read for yourself, it is just as much a quiet, well-set reading Bible.',
       features: [
-        'Say a passage, or type it — and it is read aloud',
-        'Word-by-word highlighting, so your eye stays with your ear',
-        'Hands-free mode with five enormous zones — for the car, the kitchen, the bedside table',
+        'Say a passage, or type it — read aloud, every word highlighted as it goes',
+        'Hands-free mode with five enormous zones — for the car, the kitchen, a walk',
         'Ask in your own words instead of knowing the reference',
         'Cards and boards, to keep verses and group them by theme',
+        'Reading plans day by day — built yourself, or made for you on request',
+        'Shelves for your own writing, shared by code or link with the people you invite',
         'Four translations, with the Bible text held offline on the device',
-        'No account: twelve words on first run, and nothing else',
+        'No account: everything stays on the device, and twelve words come only with sync',
       ],
       verse: 'Your word is a lamp to my feet and a light to my path.',
       verseRef: 'Psalm 119:105',
@@ -158,13 +160,10 @@ export const ENTRIES: Entry[] = [
         ['Price', 'Free'],
         ['Languages', 'German, English'],
         ['Translations', '4'],
-        ['Offline', 'Bible text and reading'],
+        ['Offline', 'Reading, cards, plans'],
         ['Account', 'Not required'],
       ],
-      // Three, not the store's four: its fourth, "8 translations", lists ESV,
-      // NKJV, Hoffnung für Alle and Schlachter 1951, which the app no longer
-      // offers. The German set has no such shot.
-      shots: shots('bible-assistant', 'en', 3),
+      shots: shots('bible-assistant', 'en', 8),
     },
   },
 
