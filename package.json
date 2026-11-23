@@ -5,6 +5,7 @@
   "type": "module",
   "license": "SEE LICENSE IN LICENSE.md",
   "scripts": {
+    "clean": "sh scripts/clean.sh",
     "dev": "vite",
     "build": "npm run check:tokens && tsc -b && vite build",
     "preview": "vite preview",
