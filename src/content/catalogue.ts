@@ -3,7 +3,8 @@
  * Copy is not invented: Bible Assistant's comes from its actual Play Store
  * listing (resources/store/listing-{de-DE,en-US}.md), the two games' from their
  * READMEs and their own UI strings, Arche Radio's from its station page
- * (app/src/content/legal.ts) and UI strings, herde's from its README. The
+ * (app/src/content/legal.ts) and UI strings, herde's from its README, Faith
+ * Invaders' from its store listing (store/texts.json). The
  * mockup's placeholder text described different apps than the ones that
  * exist — see README.md, "Where the copy comes from".
  *
@@ -19,8 +20,9 @@ export type Lang = 'de' | 'en'
 export const KINDS: readonly Kind[] = ['app', 'game', 'project']
 
 /** PolyForm Noncommercial 1.0.0 for apps and games; Apache 2.0 for projects,
- *  which others build products of their own on; or closed source with no
- *  public licence. */
+ *  which others build products of their own on, and for Faith Invaders, which
+ *  is built to be embedded in other apps; or closed source with no public
+ *  licence. */
 export type Licence = 'polyform-nc' | 'apache-2.0' | 'proprietary'
 
 /** The licence texts themselves. No trailing slash on either: both sites 404
@@ -80,7 +82,11 @@ export interface Entry {
  * the blues it would sink into the card. The ark's timber keeps it a tile.
  *
  * herde's icon is a navy tile too, so it stands on olive: a pasture for the
- * flock, and yellower than Walk in the Spirit's green, which leans blue. */
+ * flock, and yellower than Walk in the Spirit's green, which leans blue.
+ *
+ * Faith Invaders' icon is a night-sky tile, indigo like Bible Assistant's
+ * ground, so it stands on gold instead: the armour of light, and the gold the
+ * game draws its Dove's outline in. Yellower than the ark's timber. */
 const ART = {
   bible: 'linear-gradient(150deg,#232c54 0%,#3a4680 55%,#6a5b92 100%)',
   spirit: 'linear-gradient(150deg,#102a25 0%,#1c4437 55%,#2c5a44 100%)',
@@ -88,6 +94,7 @@ const ART = {
   expanse: 'linear-gradient(150deg,#142631 0%,#213e4b 55%,#325566 100%)',
   arche: 'linear-gradient(150deg,#2a1a0e 0%,#4a2f1a 55%,#6b4527 100%)',
   herde: 'linear-gradient(150deg,#1a1f12 0%,#2f3a20 55%,#4a5a32 100%)',
+  invaders: 'linear-gradient(150deg,#2a220c 0%,#4a3c16 55%,#6e5a24 100%)',
 } as const
 
 const shots = (id: string, lang: Lang, n: number): string[] =>
@@ -429,6 +436,80 @@ export const ENTRIES: Entry[] = [
         ['Price', 'Free'],
         ['Languages', 'German, English'],
         ['Co-op', '2–3 players'],
+        ['Account', 'Not required'],
+      ],
+    },
+  },
+
+  /* Apache 2.0 rather than PolyForm: the game is built to be embedded in other
+   * React Native apps, which makes it a building block as much as a game. */
+  {
+    id: 'faith-invaders',
+    kind: 'game',
+    art: ART.invaders,
+    icon: '/media/icons/faith-invaders.webp',
+    licence: 'apache-2.0',
+    github: 'https://github.com/schaefchens/faith-invaders-game',
+    web: 'https://faithinvaders.games.schaefchens.de/?install=1',
+    de: {
+      name: 'Faith Invaders',
+      badge: 'Spiel',
+      tagline: 'Ein Bibel-Arcade-Shooter: Flieg die Taube und leg die Waffen des Lichts an.',
+      body:
+        'Flieg die Taube, ein Gefährt aus Licht, und dräng die Schatten zurück, die sich über ' +
+        'den Nachthimmel legen. Jedes dunkle Wesen, das du triffst, wird nicht zerstört: Es wird ' +
+        'erlöst und steigt als Licht empor. Fünf Kapitel von Bethlehem bis ins neue Jerusalem, ' +
+        'sieben Bosse von Goliath bis zum Tier, und jede Welle beginnt mit einem Bibelvers.',
+      features: [
+        'Zwei Daumen-Sticks: links schieben zum Bewegen, rechts tippen zum Schießen, halten für den Glanzschuss',
+        'Sieben Bosse in mehreren Phasen: Goliath, Apollyon, Pharaos Wagen, das große Bild, der Drache, Leviathan und das Tier',
+        'Fünf Kapitel von der Nacht von Bethlehem bis ins neue Jerusalem, jedes mit eigenem Himmel und eigener Musik',
+        'Talente sammeln und in der Rüstkammer die Waffenrüstung Gottes anlegen; vier Waffen zum Verbessern',
+        'Die Schriftrolle der Weisheit fangen und ein Bibelquiz beantworten — für einen Segen',
+        'Ein Bibelvers eröffnet jede Welle (Luther 1912 und King James)',
+        'Deutsch und Englisch, offline spielbar, der Fortschritt bleibt auf dem Gerät',
+      ],
+      shots: shots('faith-invaders', 'de', 7),
+      verse: 'So lasset uns ablegen die Werke der Finsternis und anlegen die Waffen des Lichts.',
+      verseRef: 'Römer 13,12',
+      meta: [
+        ['Kategorie', 'Spiel · Arcade'],
+        ['Plattformen', 'Web'],
+        ['Preis', 'Kostenlos'],
+        ['Sprachen', 'Deutsch, Englisch'],
+        ['Kapitel', '5'],
+        ['Bosse', '7'],
+        ['Konto', 'Nicht nötig'],
+      ],
+    },
+    en: {
+      name: 'Faith Invaders',
+      badge: 'Game',
+      tagline: 'A Bible arcade shooter: fly the Dove and put on the armour of light.',
+      body:
+        'Fly the Dove, a vessel of light, and turn back the shadows that descend on the night ' +
+        'sky. Every dark creature you hit is not destroyed: it is redeemed and rises as light. ' +
+        'Five chapters from Bethlehem to New Jerusalem, seven bosses from Goliath to the Beast, ' +
+        'and a Bible verse to open every wave.',
+      features: [
+        'Two thumb sticks: slide left to move, tap right to shoot, hold to charge a Glory shot',
+        "Seven bosses fought in phases: Goliath, Apollyon, Pharaoh's chariots, the great image, the Dragon, Leviathan and the Beast",
+        'Five chapters from the Night of Bethlehem to New Jerusalem, each with its own sky and music',
+        'Talents to spend in the Armory on the armour of God, and four weapons to upgrade',
+        'Catch the Scroll of Wisdom and answer a Bible quiz for a blessing',
+        'A Bible verse opens every wave (King James Version and Luther 1912)',
+        'English and German, playable offline, with progress kept on the device',
+      ],
+      shots: shots('faith-invaders', 'en', 7),
+      verse: 'Let us therefore cast off the works of darkness, and let us put on the armour of light.',
+      verseRef: 'Romans 13:12',
+      meta: [
+        ['Category', 'Game · arcade'],
+        ['Platforms', 'Web'],
+        ['Price', 'Free'],
+        ['Languages', 'German, English'],
+        ['Chapters', '5'],
+        ['Bosses', '7'],
         ['Account', 'Not required'],
       ],
     },

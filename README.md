@@ -110,6 +110,7 @@ Nothing here is invented marketing text.
 | Arche Radio | its station page and UI strings (`app/src/content/legal.ts`, `app/src/i18n/*.json`) |
 | Expanse Horizons | read from the source; **the least certain — worth a review** |
 | herde | its README |
+| Faith Invaders | its store listing, `store/texts.json` |
 
 The design mockup shipped placeholder copy describing rather different apps
 (Walk in the Spirit as "a quiet journey game, no score chasing", when it is a
@@ -132,6 +133,21 @@ for n in 1 2 3 4 5 6 7 8; do
   cwebp -q 82 -resize 540 0 $R/en-US/phone-$n-*.png -o public/media/shots/bible-assistant/en/$n.webp
 done
 ```
+
+Faith Invaders is done the same way, from the Play phone set its repo builds
+with `npm run store`:
+
+```
+R=../faith-invaders-game/store/screenshots/android-phone
+for lang in de en; do n=1
+  for f in $R/$lang/0*.jpg; do
+    cwebp -q 82 -resize 540 0 "$f" -o public/media/shots/faith-invaders/$lang/$n.webp; n=$((n+1))
+  done
+done
+```
+
+Its icon is the store's `store/icons/play-store-icon-512.png`, converted with
+`cwebp -q 90`.
 
 herde, a project, has none.
 

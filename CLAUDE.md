@@ -152,6 +152,15 @@ do with the Arche Gemeinde in Hamburg. The radio opens with that sentence, and
 a page about a Christian radio called Arche invites the same confusion. Its
 host, Hope, is called an AI, as the station page does.
 
+Faith Invaders' copy and screenshots come from the store assets in its own
+repo (`store/texts.json`, the Play phone set), although it is so far only a
+PWA here. The listing avoids naming the arcade classic it takes after, on
+purpose (trademark), and so does this site. It is the one game under
+**Apache 2.0** rather than PolyForm: it is built to be embedded in other React
+Native apps, so it is a building block as much as a game, for the same reason
+as herde below. The licence page's "individual applications may differ" covers
+it, and its detail page links the Apache text.
+
 Expanse Horizons is the one entry whose copy was inferred from source rather
 than from written material, and the one to re-check. It is also the only
 proprietary entry and the only one requiring an account — which is why the
